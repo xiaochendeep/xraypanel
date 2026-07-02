@@ -1,0 +1,15 @@
+[Unit]
+Description=Xray Audit Loki
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=loki
+Group=loki
+ExecStart=/opt/xray-observe/bin/loki -config.file=/opt/xray-observe/etc/loki-config.yaml
+Restart=always
+RestartSec=5
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

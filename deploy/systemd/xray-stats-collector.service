@@ -1,0 +1,18 @@
+[Unit]
+Description=Collect Xray user traffic stats
+After=xray.service xray-loki.service
+Wants=xray-loki.service
+
+[Service]
+Type=simple
+Environment=SERVER_NAME=uk
+Environment=LOKI_URL=http://127.0.0.1:3100/loki/api/v1/push
+Environment=XRAY_BIN=/usr/local/bin/xray
+Environment=XRAY_API_SERVER=127.0.0.1:62789
+Environment=INTERVAL_SECONDS=30
+ExecStart=/usr/bin/python3 /opt/xray-observe/shipper/xray_stats_collector.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

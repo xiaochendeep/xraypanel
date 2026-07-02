@@ -1,0 +1,16 @@
+[Unit]
+Description=Ship Xray journal logs to Loki
+After=xray-loki.service xray.service
+Wants=xray-loki.service
+
+[Service]
+Type=simple
+Environment=SERVER_NAME=uk
+Environment=LOKI_URL=http://127.0.0.1:3100/loki/api/v1/push
+Environment=BACKFILL_LINES=500
+ExecStart=/usr/bin/python3 /opt/xray-observe/shipper/xray_loki_shipper.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

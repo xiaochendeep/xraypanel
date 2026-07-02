@@ -1,0 +1,18 @@
+[Unit]
+Description=Xray Audit Console
+After=network-online.target xray-loki.service
+Wants=network-online.target xray-loki.service
+
+[Service]
+Type=simple
+Environment=BIND_HOST=127.0.0.1
+Environment=PORT=3331
+Environment=LOKI_URL=http://127.0.0.1:3100
+Environment=DEVICE_MAP_PATH=/opt/xray-audit-console/device_map.json
+Environment=MAX_LOGS=5000
+ExecStart=/usr/bin/python3 /opt/xray-audit-console/xray_audit_console.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
